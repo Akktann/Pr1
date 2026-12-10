@@ -1,0 +1,318 @@
+/* ---------- Цвета и размеры из макета Figma ---------- */
+:root {
+  --bg: #e9eff4;          /* фон страницы и карточек часов */
+  --card: #ffffff;        /* белые карточки */
+  --ink: #172b3d;         /* основной текст */
+  --muted: #556676;       /* время в прогнозе */
+  --sky: #193f65;         /* синяя карточка и кнопка */
+  --line: #53718f;        /* разделитель в синей карточке */
+  --accent: #f3b639;      /* жёлтый акцент */
+  --drop: #4aa8e0;        /* капля дождя */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: normal;
+}
+
+/* Ширина контента 848px, как в макете */
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 47px 16px 40px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Шапка и поиск ---------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.search {
+  display: flex;
+  flex: 1 1 280px;
+  max-width: 420px;
+  gap: 8px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--card);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search input:focus,
+.search button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.search button {
+  width: 84px;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: var(--sky);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background: #123350;
+}
+
+/* ---------- Загрузка и ошибки ---------- */
+.status {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.status.error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fde8e6;
+  color: #9b2118;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* ---------- Блоки страницы ---------- */
+.weather {
+  display: grid;
+  gap: 17px;
+}
+
+/* ---------- Погода сейчас ---------- */
+.now {
+  padding: 27px 22px 23px;
+  border-radius: 18px;
+  background: var(--sky);
+  color: #fff;
+}
+
+.city {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.description {
+  margin: 7px 0 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.now-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0 5px;
+}
+
+.temp {
+  margin: 0;
+  font-size: 86px;
+  font-weight: 300;
+}
+
+.unit {
+  margin-left: 6px;
+  font-size: 32px;
+  font-weight: 300;
+  vertical-align: top;
+}
+
+.humidity {
+  margin: 0 0 16px;
+  text-align: right;
+}
+
+.humidity-value {
+  display: block;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.humidity-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  font-size: 14px;
+}
+
+.details dd {
+  margin: 7px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* ---------- Что надеть ---------- */
+.advice {
+  margin-top: 16px;
+  padding: 19px 22px 20px;
+  border-left: 8px solid var(--accent);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.advice h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.advice p {
+  margin: 0;
+  font-size: 17px;
+}
+
+/* ---------- Почасовой прогноз ---------- */
+.hourly {
+  padding: 19px 22px 20px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.hourly h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.umbrella {
+  display: inline-block;
+  height: 36px;
+  margin: 14px 0 0;
+  padding: 0 22px;
+  border-radius: 18px;
+  background: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 36px;
+}
+
+/* Без этого правила атрибут hidden не работает (display перебивает его) */
+.umbrella[hidden] {
+  display: none;
+}
+
+.hourly-list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 11px;
+  margin: 19px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hour {
+  height: 101px;
+  padding-top: 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.hour-time {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hour-temp {
+  display: block;
+  margin: 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.hour-rain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.hour-rain svg {
+  width: 10px;
+  height: 15px;
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 600px) {
+  .temp {
+    font-size: 72px;
+  }
+
+  .humidity {
+    text-align: left;
+  }
+
+  .hourly-list {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .hour {
+    flex: 0 0 96px;
+  }
+}

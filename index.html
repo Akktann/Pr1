@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Погода в городе</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+      <h1 class="title">Погода</h1>
+
+      <!-- Форма поиска города -->
+      <form id="search-form" class="search" autocomplete="off">
+        <label for="city-input" class="visually-hidden">Название города</label>
+        <input id="city-input" type="text" placeholder="Введите город, например Ош" required>
+        <button type="submit">Найти</button>
+      </form>
+    </header>
+
+    <!-- Сюда выводятся «Загружаем погоду…» и сообщения об ошибках -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <!-- Основной блок: скрыт, пока нет данных -->
+    <main id="weather" class="weather" hidden>
+
+      <!-- 1 и 2. Погода сейчас + влажность -->
+      <section class="now" aria-labelledby="city-name">
+        <h2 id="city-name" class="city">—</h2>
+        <p id="description" class="description">—</p>
+
+        <div class="now-main">
+          <p class="temp"><span id="temp">0</span><span class="unit">°C</span></p>
+          <p class="humidity">
+            <span class="humidity-value" id="humidity">0%</span>
+            <span class="humidity-label">влажность</span>
+          </p>
+        </div>
+
+        <dl class="details">
+          <div>
+            <dt>Ощущается как</dt>
+            <dd id="feels">0°C</dd>
+          </div>
+          <div>
+            <dt>Ветер</dt>
+            <dd id="wind">0 м/с</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 3. Совет, что надеть -->
+      <section class="advice" aria-labelledby="advice-title">
+        <h2 id="advice-title">Что надеть</h2>
+        <p id="advice-text">—</p>
+      </section>
+
+      <!-- 4. Почасовой прогноз -->
+      <section class="hourly" aria-labelledby="hourly-title">
+        <h2 id="hourly-title">Ближайшие 12 часов</h2>
+        <p id="umbrella" class="umbrella" hidden></p>
+        <ol id="hourly-list" class="hourly-list"></ol>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
